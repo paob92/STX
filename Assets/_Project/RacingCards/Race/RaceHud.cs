@@ -17,6 +17,8 @@ namespace RacingCards.Race
     {
         [SerializeField] private RaceManager raceManager;
         [SerializeField] private string menuSceneName = "MainMenu";
+        [Tooltip("Escena que monta el nivel completo; reiniciar solo la escena del HUD perdería pista y luces.")]
+        [SerializeField] private string raceSceneName = "Boot";
 
         private Label _status;
         private VisualElement _results;
@@ -97,7 +99,7 @@ namespace RacingCards.Race
 
             var buttons = new VisualElement();
             buttons.style.flexDirection = FlexDirection.Row;
-            buttons.Add(MakeButton("Reiniciar", 200, () => SceneManager.LoadScene(gameObject.scene.name)));
+            buttons.Add(MakeButton("Reiniciar", 200, () => SceneManager.LoadScene(raceSceneName)));
             buttons.Add(MakeButton("Volver al menú", 240, () => SceneManager.LoadScene(menuSceneName)));
             panel.Add(buttons);
 
