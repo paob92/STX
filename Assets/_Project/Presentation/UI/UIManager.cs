@@ -28,6 +28,10 @@ namespace Game.Presentation.UI
         [SerializeField] private VisualTreeAsset _pauseOverlay;
         [SerializeField] private VisualTreeAsset _matchHud;
 
+        [Header("Carrera")]
+        [Tooltip("Escena con el LevelLoader que monta el nivel completo.")]
+        [SerializeField] private string _raceSceneName = "Boot";
+
         [Header("Tema")]
         [SerializeField] private StyleSheet _theme;
 
@@ -79,9 +83,10 @@ namespace Game.Presentation.UI
 
         public void StartPracticeMatch()
         {
-            // RacingCards es el juego: "Jugar / Carrera rápida" carga la escena de carrera.
+            // RacingCards es el juego: "Jugar / Carrera rápida" carga Boot,
+            // cuyo LevelLoader monta el nivel completo (jugador + entorno + luces).
             // (El antiguo card-battler queda como legacy; ver MenuScreen.Match.)
-            UnityEngine.SceneManagement.SceneManager.LoadScene("Race");
+            UnityEngine.SceneManagement.SceneManager.LoadScene(_raceSceneName);
         }
 
         public void Surrender()

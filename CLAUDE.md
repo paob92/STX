@@ -45,10 +45,12 @@ RacingCards/
 ## Flujo actual (Fase 1, local)
 
 - **Menús** (UI Toolkit, `Game.Presentation/UI`): `MainMenu → ModeSelect → "Carrera
-  rápida"` carga la escena `Race` (`SceneManager.LoadScene("Race")`).
-- **Escena `Race`**: un `RaceManager` con `TerrainConfig` + `VehicleCard`s resuelve
+  rápida"` carga la escena `Boot`, cuyo `LevelLoader` monta el nivel City.
+  "Reiniciar" (HUD) también recarga `Boot`, para rehacer el nivel completo.
+- **Carrera** (`City_Player`): un `RaceManager` con `TerrainConfig` + `VehicleCard`s resuelve
   los stats por terreno (`StatResolver`), crea la `RaceSimulation` con 1 jugador +
   4 bots y avanza a tick fijo. Al terminar imprime el ranking.
+- `Race.unity` es la escena de prueba antigua (sin HUD ni spline); el menú ya no la usa.
 - Sin modelos 3D aún: los corredores se ven como cápsulas (`racerVisualFallback`).
 
 ## Tests
@@ -85,11 +87,14 @@ Piezas:
 - `LevelDefinition` — el SO del nivel (`Assets > Create > Game > Level Definition`).
 - `LevelLoader` — MonoBehaviour en una escena **Boot** mínima; al iniciar carga las
   escenas del nivel aditivamente y fija la escena activa.
+  Orden: entorno → efectos → adicionales → **jugador al final**, porque `RaceManager`
+  busca la spline de la pista en su `Start`.
 
 Reglas:
 - Las escenas de cada nivel viven en `Assets/_Project/Levels/<NombreNivel>/`.
 - Toda escena referenciada debe estar en **Build Settings** para cargarse por nombre.
-- La escena `Boot` (con el `LevelLoader`) es el punto de entrada del juego.
+- La escena `Boot` (con el `LevelLoader`) es el punto de entrada de la **carrera**.
+  El juego arranca en `MainMenu` (índice 0 de Build Settings).
 
 ## Convenciones
 
